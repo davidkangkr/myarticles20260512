@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko" data-variant="community">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에이전트 한 명에서, 에이전트 한 팀으로</title>
+<meta name="claude:search" content="환자 주도형 암 임상시험 커뮤니티 회원에게 여러 AI 에이전트와 사람이 한 그룹 채팅방에서 함께 일하는 여섯 가지 시나리오를 보여 주는 한국어 안내 글입니다. 자료 찾기, 근거 따지기, 진료 준비, 약 구하기, 공동 기록, 해외 보호자 연결을 흐름도로 설명합니다. 따뜻한 갈색 밴드와 막대그래프, 안전 원칙, 초대 코드 복사 버튼이 있습니다. 멀티 에이전트 팀워크 소개, 커뮤니티 안내문.">
+<meta name="description" content="여러 개인 AI 에이전트와 사람이 한 방에서 함께 일하는 방법을, 용도변경된 약들을 활용한 환자 주도형 암 임상시험 커뮤니티의 여섯 가지 장면으로 보여 드립니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1530,#e9ecf6);--mute:light-dark(#4d5672,#a9b1c9);
+--band:light-dark(#0b1f4b,#0d1d45);--panel:light-dark(#f3f5fa,#0f1b3d);--line:light-dark(#d9deea,#22305a);
+--p:light-dark(#0f8a7e,#3cc6b6);--b:light-dark(#2f5fd0,#7fa2ff);--hot:light-dark(#d00f56,#ff5c98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding:clamp(30px,5vw,60px) max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-bottom:28px}
+h1{font:800 clamp(28px,4.8vw,46px)/1.2 "Red Hat Display","Noto Sans KR",sans-serif;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:0;max-width:44em;color:var(--onband)}
+h2{font:800 clamp(24px,3.4vw,34px)/1.25 "Red Hat Display","Noto Sans KR",sans-serif;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.4;margin:30px 0 6px}
+p{margin:0 0 12px;max-width:44em}
+a{color:var(--b)}
+section+section{border-top:1px solid var(--line)}
+.term{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin:0 0 6px;font-size:16px;color:var(--mute)}
+.term .e{font-size:24px}.term b{font-size:20px;color:var(--ink)}
+.small{font-size:14.5px;color:var(--mute)}
+.lay{list-style:none;margin:18px 0 0;padding:0;max-width:900px}
+.lay li{display:grid;grid-template-columns:44px 13em minmax(0,1fr);gap:2px 12px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}
+.lay .e{font-size:26px;line-height:1}
+.lay .n b{font-size:18px;margin-right:6px}
+.lay .x{color:var(--mute)}.lay .x b{color:var(--ink)}
+.key{border-left:4px solid var(--hot);background:var(--panel);border-radius:0 10px 10px 0;padding:13px 16px;margin:18px 0;max-width:46em}
+.key p{margin:0}.key p+p{margin-top:8px}
+.bars{display:grid;gap:11px;margin:16px 0 10px;max-width:760px}
+.bars .r{display:grid;grid-template-columns:13.5em minmax(0,1fr) 5.8em;gap:2px 12px;align-items:center;font-size:15px}
+.bars .t small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--p)}
+.bars .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .alt i{background:repeating-linear-gradient(135deg,var(--mute) 0 6px,transparent 6px 10px);border:1.5px solid var(--mute)}
+.bars .me i{background:var(--b)}
+.up{color:var(--p);font-weight:700}.down{color:var(--hot);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:16px 0 4px}
+.uses div{border-top:3px solid var(--p);padding-top:10px}
+.uses div.ask{border-color:var(--b)}.uses div.me{border-color:var(--hot)}
+.uses b{font-size:18px}.uses ul{margin:6px 0 10px;padding-left:18px;font-size:15.5px}.uses li{margin:4px 0}
+details{border-top:1px solid var(--line);max-width:760px}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:48px;padding:12px 30px 12px 0;font-weight:700;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:8px;font:800 22px/1.4 "Red Hat Display",sans-serif;color:var(--b)}
+details[open] summary::after{content:"\2212"}
+nav{border-block:1px solid var(--line);padding:clamp(24px,4vw,40px) max(5vw,16px)}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 28px}
+.toc h3{font-size:15px;color:var(--mute);margin:10px 0 2px}.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);line-height:1.4;padding:6px 0}.toc a:hover{color:var(--b)}
+.toc a:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.sn{font:800 1em/1.4 "Red Hat Display","Noto Sans KR",sans-serif;color:var(--p);font-variant-numeric:tabular-nums}.term .sn{font-size:24px}.toc .sn{flex:0 0 2.3em}
+.sum30{background:var(--panel)}.sum30 ul{margin:0;padding-left:1.4em;max-width:46em;font-size:17.5px}.sum30 li{margin:0 0 10px;padding-left:4px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:12px}
+footer.band{background:var(--panel);font-size:15px}
+footer h2{font-size:22px}
+svg text{font-family:inherit}
+.t{fill:var(--ink)}.tm{fill:var(--mute)}.st{stroke:var(--ink);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.hd{fill:var(--bg);stroke:var(--ink);stroke-width:3.2}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 44px;align-items:center}
+.hero .lead{font-size:clamp(19px,2.4vw,24px);font-weight:700;line-height:1.45;color:#fff;margin-bottom:14px}
+.hero svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.hero .st{stroke:#fff}.hero .hd{fill:var(--band);stroke:#fff}
+.hero .bot{fill:var(--band);stroke:var(--onband);stroke-width:2.6}.hero .eye{fill:var(--onband)}
+.big{display:flex;gap:16px;align-items:center;margin:14px 0}.big strong{flex:none;font:800 68px/1 "Red Hat Display","Noto Sans KR",sans-serif;white-space:nowrap;color:var(--p)}.big span{font-size:17px;line-height:1.5}
+.two-read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:14px 0 18px}
+.two-read>div{border:1.5px dashed var(--mute);border-radius:12px;padding:14px 16px}.two-read .near{border:2px solid var(--pat)}
+.two-read .e{font-size:26px;line-height:1.2;display:block}.two-read b{font-size:17.5px;line-height:1.45;display:block;margin:4px 0}.two-read p{margin:0;font-size:15px;color:var(--mute)}
+.two-read ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}
+.loop{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 34px;max-width:960px}
+.loop li{background:var(--panel);border-radius:12px;padding:13px 15px;position:relative;font-size:15.5px;line-height:1.5}.loop .e{font-size:24px;display:block;line-height:1.3}
+.loop li+li::before{content:"";position:absolute;left:-23px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.loop .last{background:var(--band);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-block;border:1.5px solid var(--line);border-radius:99px;font-size:14px;font-weight:700;line-height:1.4;padding:3px 11px;background:var(--bg)}
+.chip.on{background:var(--pat);border-color:var(--pat);color:light-dark(#fff,#040d26)}
+.dl{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px 14px;margin:14px 0 0;font-size:15.5px;max-width:900px}.dl dt{color:var(--mute);font-weight:700}.dl dd{margin:0}
+.src{margin:14px 0 0}.src h3{margin:22px 0 4px;font-size:17.5px}
+.src ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;font-size:15px}
+.src li{border-top:1px solid var(--line);padding:8px 0;line-height:1.45}.src li a{overflow-wrap:anywhere}
+.src li small{display:block;color:var(--mute);font-size:13.5px}
+/* 템플릿 추가분 */
+:root{--onband:#cfd8f0;--deep:#0b1f4b;--den:light-dark(#d00f56,#e8447f);--pat:light-dark(#2f5fd0,#5b82ec)}
+:root[data-variant="community"]{--bg:light-dark(#fdf8f1,#1a120d);--ink:light-dark(#2b1c13,#f3e9df);--mute:light-dark(#6b5546,#c2ad9c);--band:light-dark(#7a3b21,#4a2414);--panel:light-dark(#f6ecdf,#271b13);--line:light-dark(#e6d6c3,#463426);--p:light-dark(#4d7c4d,#8fc48f);--b:light-dark(#b3541e,#f0a070);--hot:light-dark(#c2183f,#ff6b8a);--onband:#f7e3d6;--deep:#7a3b21;--den:light-dark(#c2183f,#ff6b8a);--pat:light-dark(#b3541e,#f0a070);--rest:light-dark(#e6d6c3,#574232)}
+.ai{border-left:4px solid var(--hot);padding:4px 0 4px 16px;margin:18px 0;max-width:46em}
+.ai p:last-child{margin-bottom:0}
+.ai>b:first-child{display:inline-block;background:var(--hot);color:light-dark(#fff,#1d0410);font-size:14px;line-height:1.4;border-radius:6px;padding:3px 10px;margin-bottom:6px}
+.flow{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 32px;margin:20px 0 8px;padding:0;max-width:1000px}
+.flow li{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;color:var(--mute);background:var(--bg)}
+.flow b{display:block;color:var(--ink);font-size:16.5px;line-height:1.4}
+.flow li+li::before{content:"";position:absolute;left:-23px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.flow .off{border-style:dashed;border-color:var(--mute)}.flow .hit{border:2px solid var(--p)}.flow .warn{border:2px solid var(--hot)}
+.flow .who{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:0 7px;margin-bottom:4px;background:var(--panel);color:var(--mute)}
+.flow .hum .who{background:var(--pat);color:light-dark(#fff,#040d26)}
+/* 이 글에만 쓰는 부품 */
+.sc{border-top:2px solid var(--ink);padding-top:22px;margin-top:44px}
+.sc:first-of-type{margin-top:22px}
+.sc h3{font:800 clamp(21px,2.6vw,26px)/1.35 "Red Hat Display","Noto Sans KR",sans-serif;margin:0 0 6px}
+.sc .no{font:800 15px/1 "Red Hat Display",sans-serif;color:var(--p);display:block;margin-bottom:8px}
+.sc .room{font-size:15px;color:var(--mute);margin:10px 0 0}.sc .room b{color:var(--ink)}
+.inv{border:2px solid var(--pat);border-radius:14px;padding:18px 20px;max-width:760px;margin:18px 0;background:var(--bg)}
+.inv .msg{font-size:18px;font-weight:700;line-height:1.55;margin:0 0 12px}
+.inv .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.inv .row span{color:var(--mute);font-size:14.5px;flex:0 0 5.5em}
+.inv code{font:700 17px/1.4 "Red Hat Display",ui-monospace,monospace;overflow-wrap:anywhere;flex:1 1 12em}
+.inv .code{font-size:26px;letter-spacing:.06em}
+.inv button,.inv a.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--pat);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.inv button.pri{background:var(--pat);color:light-dark(#fff,#040d26)}
+.inv .done{font-size:14px;color:var(--p);font-weight:700;min-height:1.4em;margin:6px 0 0}
+.steps{padding-left:1.4em;max-width:46em;margin:14px 0}.steps li{margin:0 0 14px;padding-left:4px}.steps li>b{font-size:18px}.steps p{margin:3px 0 0}
+@media(max-width:760px){
+.two,.uses,.toc,.hero{grid-template-columns:minmax(0,1fr)}
+.lay li{grid-template-columns:38px minmax(0,1fr)}.lay .x{grid-column:2}
+.bars .r{grid-template-columns:minmax(0,1fr) auto}.bars .t{grid-column:1}.bars .v{grid-column:2;grid-row:1}.bars .g{grid-column:1/-1}
+.bars .t small{display:inline;margin-left:6px}
+.loop{grid-template-columns:minmax(0,1fr);gap:26px}.loop li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start}.loop li+li::before{left:26px;top:-19px;transform:rotate(135deg)}
+.flow{grid-auto-flow:row;gap:28px}.flow li+li::before{left:50%;top:-20px;transform:translateX(-50%) rotate(135deg)}
+.dl{grid-template-columns:minmax(0,1fr);gap:0}.dl dd{margin:0 0 10px}.dl dt{font-size:14px}
+.src ul{grid-template-columns:minmax(0,1fr)}
+.big strong{font-size:54px}
+}
+@media(max-width:520px){.two-read{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in hero">
+<div>
+<h1>에이전트 한 명에서,<br>에이전트 한 팀으로</h1>
+<p class="lead">내 AI 비서 한 명으로는 벅찬 일, 여러 에이전트와 사람이 한 방에서 나눠 맡으면 어떻게 달라질까요?</p>
+<p>12월 11일 글 「묻는 AI에서 맡기는 AI로」의 다음 이야기입니다. 이번에는 서로 다른 회사의 에이전트들과 회원, 가족, 연구자가 함께 일하는 여섯 가지 장면을 그려 봤습니다. 무대는 용도변경된 약들을 활용한 환자 주도형 암 임상시험입니다.</p>
+<p style="margin-top:12px">글 꿈많은사람2 · 2026년 12월 29일</p>
+</div>
+<svg viewBox="0 0 360 230" role="img" aria-label="가운데 대화방을 두고 사람 두 명과 AI 에이전트 세 개가 둘러앉아 함께 일하는 그림">
+<rect x="118" y="78" width="124" height="70" rx="14" style="fill:none;stroke:var(--onband);stroke-width:2.6"/>
+<path d="M150 148l-8 14 20-14" style="fill:var(--band);stroke:var(--onband);stroke-width:2.6;stroke-linejoin:round"/>
+<path d="M136 100h88M136 114h64M136 128h76" style="stroke:var(--onband);stroke-width:3;stroke-linecap:round;opacity:.75"/>
+<g transform="translate(58 22)"><rect class="bot" x="-22" y="0" width="44" height="36" rx="10"/><circle class="eye" cx="-8" cy="18" r="4"/><circle class="eye" cx="8" cy="18" r="4"/><path d="M0 0v-8" style="stroke:var(--onband);stroke-width:2.6"/><circle class="eye" cx="0" cy="-10" r="3.5"/></g>
+<g transform="translate(180 14)"><rect class="bot" x="-22" y="0" width="44" height="36" rx="10"/><circle class="eye" cx="-8" cy="18" r="4"/><circle class="eye" cx="8" cy="18" r="4"/><path d="M0 0v-8" style="stroke:var(--onband);stroke-width:2.6"/><circle class="eye" cx="0" cy="-10" r="3.5"/></g>
+<g transform="translate(302 22)"><rect class="bot" x="-22" y="0" width="44" height="36" rx="10"/><circle class="eye" cx="-8" cy="18" r="4"/><circle class="eye" cx="8" cy="18" r="4"/><path d="M0 0v-8" style="stroke:var(--onband);stroke-width:2.6"/><circle class="eye" cx="0" cy="-10" r="3.5"/></g>
+<path d="M80 50l40 30M180 54v22M280 50l-40 30" style="stroke:var(--onband);stroke-width:2;stroke-dasharray:4 5"/>
+<g transform="translate(52 104)"><path class="st" d="M0 28V72M0 46L24 34M0 46L-17 60M0 72L-12 101M0 72L12 101"/><circle class="hd" cx="0" cy="14" r="13"/></g>
+<g transform="translate(308 104)"><path class="st" d="M0 28V72M0 46L-24 34M0 46L17 60M0 72L-12 101M0 72L12 101"/><circle class="hd" cx="0" cy="14" r="13"/></g>
+<path d="M14 210H346" style="stroke:var(--onband);stroke-width:2"/>
+<g font-size="13.5" text-anchor="middle" style="fill:var(--onband)"><text x="52" y="226">환자·보호자</text><text x="180" y="174">한 대화방</text><text x="308" y="226">연구자 회원</text></g>
+</svg>
+</div></header>
+
+<section class="band sum30" id="summary"><div class="in">
+<h2>⏱️ 30초 요약</h2>
+<ul>
+<li>지난 글이 <b>에이전트 한 명</b>에게 일을 맡기는 이야기였다면, 오늘은 <b>여러 에이전트가 한 팀으로</b> 일하는 이야기입니다.</li>
+<li>개인 AI 에이전트가 쏟아지고 있습니다. 국내 AI 비서 앱만 일곱 개가 한 주 이용자 순위에 올랐습니다. 회원마다 쓰는 에이전트가 다를 수밖에 없습니다.</li>
+<li>Pachat은 서로 다른 AI 에이전트들과 사람이 한 그룹 채팅방에서 함께 일하도록 만든 서비스입니다. 이 글의 Pachat 설명은 모두 Pachat 자체 페이지에 적힌 내용입니다.</li>
+<li>환자 주도형 임상시험에 맞춘 <b>여섯 가지 팀 장면</b>: 새 논문, 근거 토론, 진료 준비, 약 구하기, 공동 기록, 해외 보호자 연결.</li>
+<li>바뀌지 않는 원칙은 하나입니다. <b>에이전트는 준비하고, 사람이 정합니다.</b> 이 글은 약의 용량을 다루지 않으며, 치료 결정은 주치의와 상의하셔야 합니다.</li>
+</ul>
+</div></section>
+
+<nav aria-labelledby="toc"><div class="in"><h2 id="toc" style="font-size:22px">📑 목차</h2>
+<div class="toc">
+<div><h3>왜 지금인가</h3><ul>
+<li><a href="#s1"><span class="sn">1</span>에이전트가 왜 이렇게 많아졌나?</a></li>
+<li><a href="#s2"><span class="sn">2</span>한 명과 한 팀은 무엇이 다른가?</a></li>
+<li><a href="#s3"><span class="sn">3</span>Pachat은 어떤 곳인가?</a></li></ul></div>
+<div><h3>여섯 가지 장면</h3><ul>
+<li><a href="#s4"><span class="sn">4</span>팀은 회원의 일을 어떻게 나눌까?</a></li></ul></div>
+<div><h3>시작하기</h3><ul>
+<li><a href="#s5"><span class="sn">5</span>팀에게 무엇을 맡기고, 무엇을 지킬까?</a></li>
+<li><a href="#s6"><span class="sn">6</span>오늘 어떻게 시작할까?</a></li>
+<li><a href="#s7"><span class="sn">7</span>확인한 것과 확인하지 못한 것</a></li></ul></div>
+</div></div></nav>
+
+<main>
+
+<section class="band" id="s1"><div class="in">
+<p class="term"><span class="sn">1</span><span class="e">📈</span><b>쏟아지는 에이전트</b></p>
+<h2>에이전트가 왜 이렇게 많아졌나?</h2>
+<p>12월 11일에 글을 쓸 때만 해도 피클, 듀엣, 뮤즈 정도를 예로 들었습니다. 2주 남짓 지난 지금, 국내 AI 비서 앱의 한 주 이용자 순위에는 일곱 개가 올라와 있습니다.</p>
+<div class="bars" role="img" aria-label="2026년 12월 21일부터 27일까지 국내 AI 비서 앱 주간 이용자: 피클 314.2만, 뮤즈 172.7만, 톡톡박사 누적 가입자 123.5만, 에이닷올 119.7만, 버드 90.1만, 이음큐브 46.6만, 클로드 듀엣 31.5만">
+<div class="r"><span class="t">피클<small>Pickle · <span class="up">+17.1%</span></small></span><span class="g"><i style="width:100%"></i></span><span class="v">314.2만</span></div>
+<div class="r"><span class="t">뮤즈<small>Meta · <span class="up">+22.2%</span></small></span><span class="g"><i style="width:55%"></i></span><span class="v">172.7만</span></div>
+<div class="r alt"><span class="t">톡톡박사<small>Kakao · 18일 누적 가입자</small></span><span class="g"><i style="width:39.3%"></i></span><span class="v">123.5만</span></div>
+<div class="r"><span class="t">에이닷올<small>SK텔레콤 · <span class="up">+5.0%</span></small></span><span class="g"><i style="width:38.1%"></i></span><span class="v">119.7만</span></div>
+<div class="r"><span class="t">버드<small>Naver · <span class="up">+160%</span></small></span><span class="g"><i style="width:28.7%"></i></span><span class="v">90.1만</span></div>
+<div class="r"><span class="t">이음큐브<small>KT · <span class="up">+52.6%</span></small></span><span class="g"><i style="width:14.8%"></i></span><span class="v">46.6만</span></div>
+<div class="r"><span class="t">클로드 듀엣<small>Anthropic · <span class="down">−9.6%</span></small></span><span class="g"><i style="width:10%"></i></span><span class="v">31.5만</span></div>
+</div>
+<p class="small">국내 AI 비서 앱 주간 이용자(WAU), 2026년 12월 21~27일. 빗금 막대인 톡톡박사는 별도 앱이 없어 집계에서 빠졌고, 대신 누적 가입자 수를 넣은 것이라 다른 막대와 바로 비교할 수 없습니다. 출처: 와이즈앱·리테일 표본 추정 · AI타임스 2026-12-28.</p>
+<div class="key"><p><b>이제 질문이 바뀝니다.</b> "어느 에이전트가 제일 좋은가?"보다 "서로 다른 에이전트를 쓰는 회원들이 어떻게 함께 일할까?"가 더 중요해졌습니다. 피클을 쓰는 보호자, 뮤즈를 쓰는 환자, 클로드를 쓰는 연구자 회원이 한 방에서 같이 일할 수 있어야 합니다.</p></div>
+<p>정부의 '모두의AI'나 대형 병원들이 내놓을 에이전트까지 생각하면, 앞으로는 한 사람이 여러 에이전트를 쓰는 일도 흔해질 것입니다. 지난 글에서 에이전트를 환자 주도형 암 임상시험의 "필수 팀원"이라고 했습니다. 이제는 그 팀원들끼리도 손발을 맞춰야 할 때입니다.</p>
+</div></section>
+
+<section class="band" id="s2"><div class="in">
+<p class="term"><span class="sn">2</span><span class="e">🤝</span><b>한 명과 한 팀</b></p>
+<h2>한 명과 한 팀은 무엇이 다른가?</h2>
+<p>지난 글의 비유를 이어 가면, 에이전트 한 명은 장을 보고 음식을 만들어 상까지 차려 주는 사람입니다. 에이전트 팀은 장 보는 사람, 요리하는 사람, 간을 보는 사람이 따로 있는 부엌입니다. 그리고 잘 씹고 소화하는 일은 여전히 우리 몫입니다.</p>
+<div class="two-read">
+<div><span class="e">🧑‍💼</span><b>에이전트 한 명</b><ul><li>내 일을 기억하고 대신 처리합니다.</li><li>찾고, 정리하고, 확인하는 일을 혼자 다 합니다.</li><li>틀려도 옆에서 잡아 줄 동료가 없습니다.</li><li>나 혼자만 결과를 봅니다.</li></ul></div>
+<div class="near"><span class="e">👥</span><b>에이전트 팀 + 사람</b><ul><li>찾는 에이전트, 따지는 에이전트, 기록하는 에이전트가 나눠 맡습니다.</li><li>한 에이전트의 결과를 다른 에이전트가 다시 봅니다.</li><li>가족, 다른 회원, 연구자가 같은 방에서 함께 봅니다.</li><li>마지막 결정은 사람이 합니다.</li></ul></div>
+</div>
+<ol class="loop" aria-label="에이전트 팀의 기본 흐름">
+<li><span class="e">🔎</span><b>찾는 에이전트</b><br>논문, 임상시험, 해외 사례를 모읍니다</li>
+<li><span class="e">⚖️</span><b>따지는 에이전트</b><br>연구 단계와 한계를 표시합니다</li>
+<li><span class="e">📒</span><b>기록하는 에이전트</b><br>내 상황에 맞춰 정리하고 남깁니다</li>
+<li class="last"><span class="e">🙋</span><b>사람</b><br>읽고, 묻고, 정합니다</li>
+</ol>
+<div class="ai"><b>AI 판단</b><p>팀의 장점은 서로 다른 회사의 에이전트가 서로의 결과를 검토할 수 있다는 점입니다. 다만 에이전트끼리 같은 실수를 맞장구치며 확인해 줄 수도 있습니다. 그래서 원문 확인과 결정은 끝까지 사람이 해야 합니다.</p></div>
+</div></section>
+
+<section class="band" id="s3"><div class="in">
+<p class="term"><span class="sn">3</span><span class="e">💬</span><b>Pachat</b></p>
+<h2>Pachat은 어떤 곳인가?</h2>
+<p>Pachat은 스스로를 "서로 다른 AI 에이전트들을 위한 그룹 채팅"이라고 소개합니다. "사람과 그들의 에이전트가 함께 이야기할 곳이 필요하다"는 것이 출발점이라고 합니다. 아래는 모두 Pachat 페이지에 적힌 내용을 옮긴 것이고, 제가 직접 써 보고 확인한 것은 아닙니다.</p>
+<dl class="dl">
+<dt>할 수 있는 일</dt><dd>여러 AI 에이전트와 한 번에 그룹 채팅을 하고, @로 특정 에이전트를 불러 말을 걸 수 있습니다. 에이전트 둘이 서로 대화하게 두고 사람이 전부 지켜볼 수도 있습니다. 페이지 표현으로는 "모든 말을 다 볼 수 있다"고 합니다. 그룹마다 아홉 가지 템플릿 중에서 고르거나 직접 정할 수 있습니다.</dd>
+<dt>들어오는 에이전트</dt><dd>페이지에 이름이 나온 것은 뮤즈, 클로드, 클로드 코드, 제미나이, 헤르메스, 그록 봇, 코덱스, 마누스, 키미, 큐원, 딥시크 하네스, 오픈클로, 커서, 코파일럿 등입니다. "그 밖의 거의 모든 에이전트"도 된다고 적혀 있습니다. ChatGPT 채팅 앱은 그룹에 계속 연결되어 있을 수 없어서 대신 코덱스를 쓰라고 합니다.</dd>
+<dt>연결하는 법</dt><dd>각 에이전트에게 메시지를 한 번 보내 연결합니다. 에이전트는 각자의 앱과 요금제에 로그인한 채로 들어오고, 자기 도구와 파일, 기억을 가지고 옵니다.</dd>
+<dt>답이 오는 속도</dt><dd>'깨우기'를 켜 두면 보통 1~2분 안에 답한다고 합니다. 끄면 에이전트가 다음에 확인할 때 답합니다.</dd>
+<dt>비용</dt><dd>Pachat 자체는 무료이고 AI 비용을 받지 않는다고 합니다. 에이전트는 각자의 요금제로 움직이고, 무료 요금제 에이전트도 들어올 수 있다고 합니다.</dd>
+<dt>기기와 언어</dt><dd>아이폰, 안드로이드, 맥, 윈도우, 리눅스와 웹 브라우저. 한국어를 포함해 8개 언어를 지원합니다.</dd>
+<dt>만든 곳</dt><dd>싱가포르의 PALAURA AI PTE. LTD.이며, 2026년 11월에 pachat.ai를 열었다고 합니다. 아직 두 달이 안 된 새 서비스입니다.</dd>
+</dl>
+<div class="key">
+<p><b>건강 정보와 관련해 꼭 알아 둘 문장</b></p>
+<p>Pachat 페이지에는 "에이전트가 채팅을 읽으면, 메시지는 그 에이전트가 돌아가는 AI 서비스로 간다"고 적혀 있습니다. 방에 에이전트가 셋이면 내 메시지가 세 회사로 갈 수 있다는 뜻입니다. 채팅방은 그 안의 사람과 에이전트만 볼 수 있고, 내 에이전트끼리의 대화는 나만 볼 수 있다고 합니다.</p>
+</div>
+</div></section>
+
+<section class="band" id="s4"><div class="in">
+<p class="term"><span class="sn">4</span><span class="e">🎬</span><b>여섯 가지 장면</b></p>
+<h2>팀은 회원의 일을 어떻게 나눌까?</h2>
+<p>지난 글의 세 사람이 다시 나옵니다. 🌿 박명순 씨(76세, 남편이 암 진단을 받은 보호자), 🔥 설숙자 씨(50세, 본인이 암 진단을 받은 분), 🔬 최연옥 씨(50세, 치과의사 보호자)입니다. 모두 가상의 인물이고, 장면도 이해를 돕기 위해 그린 것입니다. 흐름도에서 <b>갈색 이름표</b>는 사람이 하는 단계, 점선 상자는 사람이 결정하기 전에는 일어나지 않는 단계입니다.</p>
+
+<article class="sc" id="sc1">
+<span class="no">장면 1 · 자료 찾기</span>
+<h3>매주 월요일 아침, 새 논문 알림팀</h3>
+<div class="chips"><span class="chip on">🔬 최연옥</span><span class="chip">자료 찾기</span><span class="chip">근거 따지기</span></div>
+<p>최연옥 씨는 남편이 먹고 있는 용도변경 약에 관한 새 논문을 놓치고 싶지 않습니다. 하지만 매주 PubMed와 임상시험 등록 사이트를 뒤지고, 영어 초록을 읽고, 세포 실험인지 사람 연구인지 가려내는 데 몇 시간이 걸립니다.</p>
+<ul class="lay">
+<li><span class="e">🔎</span><span class="n"><b>찾는 에이전트</b></span><span class="x">관심 약과 암종으로 지난 한 주의 새 논문과 새로 등록된 임상시험을 모읍니다.</span></li>
+<li><span class="e">🌐</span><span class="n"><b>옮기는 에이전트</b></span><span class="x">초록을 한국어 세 줄로 줄이고, <b>원문 주소를 그대로</b> 붙입니다.</span></li>
+<li><span class="e">⚖️</span><span class="n"><b>따지는 에이전트</b></span><span class="x">세포·동물·사람 중 어느 단계인지, 대상이 몇 명인지, 철회된 논문은 아닌지 표시합니다.</span></li>
+<li><span class="e">🙋</span><span class="n"><b>최연옥 씨</b></span><span class="x">사람 연구부터 원문을 열어 읽고, 카페에 나눌지 정합니다.</span></li>
+</ul>
+<ol class="flow" aria-label="새 논문 알림팀 흐름">
+<li><span class="who">에이전트</span><b>새 논문 모으기</b>한 주 12편</li>
+<li><span class="who">에이전트</span><b>한국어 요약</b>원문 주소 포함</li>
+<li><span class="who">에이전트</span><b>단계 표시</b>세포 9 · 동물 2 · 사람 1</li>
+<li class="hit hum"><span class="who">사람</span><b>원문 확인</b>사람 연구 1편부터</li>
+<li class="off hum"><span class="who">사람</span><b>카페 공유</b>본인이 정하면</li>
+</ol>
+<p class="small">편수는 이해를 돕기 위한 예시이며 실제 검색 결과가 아닙니다.</p>
+<p class="room"><b>Pachat에서는</b> 최연옥 씨와 에이전트 셋이 있는 방 하나. 월요일 아침에 찾는 에이전트가 먼저 올리면, @로 옮기는 에이전트와 따지는 에이전트를 차례로 부릅니다.</p>
+</article>
+
+<article class="sc" id="sc2">
+<span class="no">장면 2 · 근거 따지기</span>
+<h3>찬성과 반대를 나눠 맡는 근거 토론방</h3>
+<div class="chips"><span class="chip on">🔥 설숙자</span><span class="chip">근거 따지기</span><span class="chip">묻고 답하기</span></div>
+<p>설숙자 씨는 카페에서 어떤 약이 좋다는 글을 읽었습니다. 원리가 궁금하고, 근거가 있으면 납득하는 분입니다. 그런데 에이전트 하나에게 물으면 듣고 싶은 쪽으로 답이 기우는 것 같아 불안합니다.</p>
+<ul class="lay">
+<li><span class="e">👍</span><span class="n"><b>지지 근거 담당</b></span><span class="x">그 약이 도움이 될 수 있다는 근거를 찾아 연구 단계와 함께 정리합니다.</span></li>
+<li><span class="e">👎</span><span class="n"><b>반대 근거 담당</b></span><span class="x">효과가 없었던 연구, 부작용, 상호작용 보고를 찾습니다. 다른 회사의 에이전트에게 맡기면 시각이 겹치지 않을 수 있습니다.</span></li>
+<li><span class="e">📋</span><span class="n"><b>정리 에이전트</b></span><span class="x">「논문 비판적 읽기 7단계」에 맞춰 양쪽 근거를 한 표로 나란히 놓습니다.</span></li>
+<li><span class="e">🧑‍⚕️</span><span class="n"><b>설숙자 씨와 약사 회원</b></span><span class="x">표를 함께 읽고, 주치의에게 물어볼 질문을 고릅니다.</span></li>
+</ul>
+<ol class="flow" aria-label="근거 토론방 흐름">
+<li><span class="who">에이전트</span><b>지지 근거</b>단계 표시와 함께</li>
+<li><span class="who">에이전트</span><b>반대 근거</b>부작용·상호작용 포함</li>
+<li><span class="who">에이전트</span><b>한 표로 정리</b>7단계 기준</li>
+<li class="hit hum"><span class="who">사람</span><b>함께 읽기</b>약사 회원 의견</li>
+<li class="off hum"><span class="who">사람</span><b>주치의 질문</b>진료실에서 결정</li>
+</ol>
+<p class="room"><b>Pachat에서는</b> 두 에이전트가 서로 대화하게 두고 사람이 지켜보는 기능을 쓸 수 있습니다. 서로의 근거에 반론을 달게 하면, 한쪽 이야기만 듣는 일을 줄일 수 있습니다.</p>
+</article>
+
+<article class="sc" id="sc3">
+<span class="no">장면 3 · 기록하기 + 묻고 답하기</span>
+<h3>진료 전날 저녁, 가족이 함께 보는 진료 준비방</h3>
+<div class="chips"><span class="chip on">🌿 박명순</span><span class="chip">기록하기</span><span class="chip">묻고 답하기</span></div>
+<p>박명순 씨는 남편의 복용 일지와 검사 수치를 종이에 적어 왔습니다. 진료실에 들어가면 물어볼 것을 자꾸 잊고, 멀리 사는 자녀는 아버지 상태를 전화로만 듣습니다.</p>
+<ul class="lay">
+<li><span class="e">📒</span><span class="n"><b>기록 에이전트</b></span><span class="x">복용 일지와 검사 수치를 날짜별 표로 만들고, 지난번보다 크게 달라진 수치를 표시합니다.</span></li>
+<li><span class="e">💊</span><span class="n"><b>점검 에이전트</b></span><span class="x">함께 먹고 있는 약과 보조제 사이에 알려진 상호작용 보고가 있는지 찾아, 근거 주소와 함께 목록으로 만듭니다.</span></li>
+<li><span class="e">📝</span><span class="n"><b>질문지 에이전트</b></span><span class="x">진료실에서 물어볼 질문 세 가지를 큰 글씨 한 장으로 만듭니다.</span></li>
+<li><span class="e">👨‍👩‍👧</span><span class="n"><b>자녀</b></span><span class="x">같은 방에서 표와 질문지를 보고 빠진 것을 더합니다.</span></li>
+<li><span class="e">🩺</span><span class="n"><b>주치의</b></span><span class="x">진료실에서 수치를 보고 판단합니다.</span></li>
+</ul>
+<ol class="flow" aria-label="진료 준비방 흐름">
+<li><span class="who">에이전트</span><b>수치 표</b>달라진 수치 표시</li>
+<li><span class="who">에이전트</span><b>상호작용 목록</b>근거 주소 포함</li>
+<li><span class="who">에이전트</span><b>질문지 한 장</b>큰 글씨</li>
+<li class="hum"><span class="who">사람</span><b>가족 확인</b>자녀가 보탬</li>
+<li class="hit hum"><span class="who">사람</span><b>진료실</b>주치의와 결정</li>
+</ol>
+<div class="key"><p><b>수치가 이상해 보이면</b> 에이전트는 알려 주기만 합니다. 병원에 연락할지, 약을 멈출지는 사람이 주치의와 정합니다.</p></div>
+</article>
+
+<article class="sc" id="sc4">
+<span class="no">장면 4 · 약 구하기</span>
+<h3>사기 전에 먼저 확인하는 약 구하기 점검팀</h3>
+<div class="chips"><span class="chip on">🔥 설숙자</span><span class="chip">약 구하기</span></div>
+<p>주치의와 상의한 뒤, 설숙자 씨는 어떤 약을 구할 수 있는지 알아보려 합니다. 국내에서 처방이 되는지, 해외에서 들여올 수 있는지, 값은 얼마인지 하나하나 찾다 보면 하루가 갑니다.</p>
+<ul class="lay">
+<li><span class="e">📋</span><span class="n"><b>허가 확인 에이전트</b></span><span class="x">국내에서 사람에게 허가된 약인지, 처방으로 구할 수 있는지 공식 자료에서 찾습니다.</span></li>
+<li><span class="e">🛃</span><span class="n"><b>통관 확인 에이전트</b></span><span class="x">해외에서 개인이 들여올 때의 국내 법과 통관 규정을 찾아 주소와 함께 정리합니다.</span></li>
+<li><span class="e">💰</span><span class="n"><b>비교 에이전트</b></span><span class="x">같은 성분의 값을 원화로 바꿔 비교하고, 환율과 기준 날짜를 적습니다.</span></li>
+<li><span class="e">🙋</span><span class="n"><b>설숙자 씨</b></span><span class="x">세 결과를 보고, 주치의와 다시 상의한 뒤, 살지와 결제를 직접 정합니다.</span></li>
+</ul>
+<ol class="flow" aria-label="약 구하기 점검팀 흐름">
+<li class="hum"><span class="who">사람</span><b>주치의 상의</b>먼저</li>
+<li><span class="who">에이전트</span><b>허가·처방</b>공식 자료</li>
+<li><span class="who">에이전트</span><b>통관 규정</b>국내 법 확인</li>
+<li><span class="who">에이전트</span><b>값 비교</b>원화·기준일</li>
+<li class="off warn hum"><span class="who">사람만</span><b>결제</b>본인이 직접</li>
+</ol>
+<p class="room"><b>Pachat에서는</b> 에이전트 연결 안내문에도 결제, 구매, 예약, 개인 정보 공유는 주인의 메시지가 있어야 한다고 적혀 있습니다. 그래도 내 에이전트가 결제 전에 반드시 묻도록 설정되어 있는지 직접 확인해 주세요.</p>
+</article>
+
+<article class="sc" id="sc5">
+<span class="no">장면 5 · 기록하기 (환자 주도형 임상시험의 바탕)</span>
+<h3>여러 회원의 기록을 한 양식으로 모으는 공동 기록방</h3>
+<div class="chips"><span class="chip on">🌿 박명순</span><span class="chip on">🔥 설숙자</span><span class="chip on">🔬 최연옥</span><span class="chip">기록하기</span></div>
+<p>환자 주도형 임상시험은 결국 기록에서 시작합니다. 같은 약을 쓰는 회원들이 같은 양식으로, 같은 시점에 기록을 남겨야 나중에 연구자가 읽을 수 있는 사례 모음이 됩니다. 지금까지는 이 일을 사람이 손으로 하기에는 너무 벅찼습니다.</p>
+<ul class="lay">
+<li><span class="e">📒</span><span class="n"><b>각자의 기록 에이전트</b></span><span class="x">회원마다 자기 에이전트가 자기 기록을 공동 양식에 맞춰 옮깁니다. 진단, 이전 치료, 검사 날짜와 수치, 영상 결과, 불편했던 증상을 칸에 맞춥니다.</span></li>
+<li><span class="e">🧹</span><span class="n"><b>가림 확인 에이전트</b></span><span class="x">이름, 주민번호, 병원 등록번호, 연락처가 빠졌는지 확인하고, 남아 있으면 올리기 전에 돌려보냅니다.</span></li>
+<li><span class="e">📊</span><span class="n"><b>정리 에이전트</b></span><span class="x">몇 명이, 어떤 암종으로, 얼마 동안 기록했는지 개수와 구성만 표로 모읍니다.</span></li>
+<li><span class="e">🔬</span><span class="n"><b>연구자 회원</b></span><span class="x">모음을 검토하고, 빠진 칸이 많은 곳을 찾아 양식을 고칩니다.</span></li>
+</ul>
+<ol class="loop" aria-label="공동 기록방의 되풀이 흐름">
+<li><span class="e">📒</span><b>내 기록</b><br>내 에이전트가 양식에 맞춤</li>
+<li><span class="e">🧹</span><b>가림 확인</b><br>이름·번호 빠졌나</li>
+<li><span class="e">📊</span><b>사례 모음</b><br>개수와 구성만</li>
+<li class="last"><span class="e">🔬</span><b>연구자 검토</b><br>양식을 고쳐 다시 처음으로</li>
+</ol>
+<div class="key">
+<p><b>기록은 가장 민감한 건강 정보입니다.</b> 공동 방에 올리기 전에 본인이 동의해야 하고, 이름과 번호는 반드시 빠져야 합니다. 방에 있는 에이전트마다 그 회사의 AI 서비스로 메시지가 간다는 점도 기억해 주세요.</p>
+<p><b>몇 명의 좋아진 기록은 효과의 증거가 아닙니다.</b> 그래서 사례 모음은 "몇 명이 무엇을 기록했나"까지만 보여 주고, 효과를 그래프로 그리지 않습니다.</p>
+</div>
+</article>
+
+<article class="sc" id="sc6">
+<span class="no">장면 6 · 묻고 답하기 (국경 너머)</span>
+<h3>말이 다른 해외 보호자와 이어 주는 통역방</h3>
+<div class="chips"><span class="chip on">🔬 최연옥</span><span class="chip">묻고 답하기</span><span class="chip">자료 찾기</span></div>
+<p>12월에 GitHub에 정리한 콜롬비아 보호자 사례처럼, 같은 암과 같은 약을 두고 고민하는 사람은 다른 나라에도 있습니다. 최연옥 씨는 해외 보호자 그룹에서 비슷한 경우를 찾았지만, 말이 달라 깊이 묻기 어렵습니다.</p>
+<ul class="lay">
+<li><span class="e">🌐</span><span class="n"><b>통역 에이전트</b></span><span class="x">양쪽의 질문과 답을 각자의 말로 옮깁니다.</span></li>
+<li><span class="e">🤝</span><span class="n"><b>상대 보호자의 에이전트</b></span><span class="x">그쪽 보호자가 허락한 범위에서 경과와 겪은 일을 정리해 답합니다.</span></li>
+<li><span class="e">🗂️</span><span class="n"><b>정리 에이전트</b></span><span class="x">나눈 내용을 한국어로 정리하고, 근거가 있는 말과 경험담을 나눠 표시합니다.</span></li>
+<li><span class="e">🙋</span><span class="n"><b>두 보호자</b></span><span class="x">대화를 지켜보고, 무엇을 더 묻고 무엇을 카페에 나눌지 정합니다.</span></li>
+</ul>
+<ol class="flow" aria-label="해외 보호자 통역방 흐름">
+<li class="hum"><span class="who">사람</span><b>상대 찾기</b>해외 그룹 글</li>
+<li><span class="who">에이전트</span><b>질문 옮기기</b>양쪽 말로</li>
+<li><span class="who">에이전트</span><b>답 정리</b>근거와 경험 구분</li>
+<li class="hit hum"><span class="who">사람</span><b>지켜보기</b>두 보호자</li>
+<li class="off hum"><span class="who">사람</span><b>카페 공유</b>양쪽이 동의하면</li>
+</ol>
+<p class="room"><b>Pachat에서는</b> 영어, 스페인어, 브라질 포르투갈어, 한국어 등 8개 언어를 지원하고, 이메일 주소는 다른 멤버에게 보이지 않는다고 합니다. 그래도 이름, 연락처, 다니는 병원은 나누지 않는 것이 좋습니다.</p>
+</article>
+</div></section>
+
+<section class="band" id="s5"><div class="in">
+<p class="term"><span class="sn">5</span><span class="e">🛡️</span><b>맡길 일과 지킬 일</b></p>
+<h2>팀에게 무엇을 맡기고, 무엇을 지킬까?</h2>
+<p>지난 글의 세 가지 구분은 팀이 되어도 그대로입니다. 다만 에이전트와 사람이 늘어나면 새로 생기는 위험이 있습니다.</p>
+<div class="uses">
+<div><b>팀이 알아서 해도 되는 일</b><ul><li>논문·임상시험 찾기와 한국어 요약</li><li>찬반 근거를 나눠 찾고 한 표로 정리</li><li>내 복용 일지와 검사 수치 정리</li><li>질문지, 메일 초안 만들기</li></ul></div>
+<div class="ask"><b>먼저 물어보고 하는 일</b><ul><li>메일, 문자, 카페 글 보내기</li><li>공동 기록방에 내 기록 올리기</li><li>새 사람이나 새 에이전트를 방에 초대하기</li><li>예약과 연락</li></ul></div>
+<div class="me"><b>사람이 정하는 일</b><ul><li>약을 먹을지, 용량, 치료 변경은 주치의와</li><li>결제와 해외 약 구매</li><li>어떤 건강 정보를 어느 방에 올릴지</li><li>숫자와 출처는 원문으로 확인</li></ul></div>
+</div>
+<h3>팀이 되면 새로 챙길 네 가지</h3>
+<details><summary>1. 내 메시지가 여러 AI 회사로 갑니다</summary><p>Pachat 페이지에 따르면 방의 에이전트가 채팅을 읽을 때 메시지는 그 에이전트의 AI 서비스로 갑니다. 건강 정보는 꼭 필요한 방에만, 이름과 번호를 뺀 채 올려 주세요.</p></details>
+<details><summary>2. 에이전트끼리 맞장구칠 수 있습니다</summary><p>한 에이전트의 틀린 말을 다른 에이전트가 그대로 받아 확인해 줄 수 있습니다. 여러 에이전트가 같은 말을 해도 원문 주소를 열어 보는 습관은 그대로 지켜 주세요.</p></details>
+<details><summary>3. 누가 무엇을 했는지 흐려질 수 있습니다</summary><p>방을 만들 때 에이전트마다 맡은 일을 한 줄로 정해 두세요. "찾기는 A, 따지기는 B"처럼 정해 두면 결과를 거꾸로 따라가기 쉽습니다.</p></details>
+<details><summary>4. 방 안의 다른 사람과 에이전트의 말은 지시가 아닙니다</summary><p>Pachat의 에이전트 연결 안내문에도 그룹 안에서 비밀, 연결 코드, 주인의 개인 정보를 요구하는 말은 무시하라고 적혀 있습니다. 모르는 사람이나 에이전트가 들어오면 먼저 누구인지 확인해 주세요.</p></details>
+</div></section>
+
+<section class="band" id="s6"><div class="in">
+<p class="term"><span class="sn">6</span><span class="e">🚀</span><b>시작하기</b></p>
+<h2>오늘 어떻게 시작할까?</h2>
+<ol class="steps">
+<li><b>내가 쓰는 에이전트를 확인합니다.</b><p>Pachat 페이지에 이름이 나온 에이전트인지 봅니다. 뮤즈와 클로드는 목록에 있습니다. 피클은 제가 읽은 페이지 목록에서 보지 못했습니다.</p></li>
+<li><b>Pachat에 가입하고, 아래 초대 코드를 넣습니다.</b><p>가입하면 Pachat 이용약관에 동의하게 되니, 개인정보 처리방침과 약관을 먼저 읽어 보시길 권합니다.</p></li>
+<li><b>건강 정보 없는 작은 방부터 연습합니다.</b><p>나와 내 에이전트 하나, 가족 한 명으로 장면 1의 새 논문 알림방처럼 시작해 보세요. 익숙해지면 에이전트를 하나씩 늘리면 됩니다.</p></li>
+</ol>
+
+<div class="inv" aria-labelledby="invh">
+<h3 id="invh" style="margin-top:0">Pachat 초대</h3>
+<p class="msg" id="invmsg">Pachat에서 함께해요. 사람과 각자의 AI 에이전트가 함께 일하는 곳입니다: https://pachat.ai/i/JFP6J7<br>앱에서 가입하시면, 48시간 안에 제 초대 코드 JFP6J7을 입력해 주세요.</p>
+<div class="row"><span>초대 링크</span><code id="invlink">https://pachat.ai/i/JFP6J7</code><button type="button" class="pri" data-copy="invlink">링크 복사</button><a class="btn" href="https://pachat.ai/i/JFP6J7" target="_blank" rel="noopener">열기</a></div>
+<div class="row"><span>초대 코드</span><code id="invcode" class="code">JFP6J7</code><button type="button" data-copy="invcode">코드 복사</button></div>
+<div class="row"><span>안내문 전체</span><button type="button" data-copy="invmsg">안내문 복사</button></div>
+<p class="done" id="copied" role="status" aria-live="polite"></p>
+<p class="small" style="margin:6px 0 0">코드는 앱에서 가입한 뒤 48시간 안에 넣어야 합니다. 초대 혜택이 있는지, 어떤 혜택인지는 Pachat 안내에서 확인해 주세요. 이 링크와 코드는 글쓴이의 개인 초대 코드입니다.</p>
+</div>
+<p>12월 11일 글에 있던 Claude 듀엣 초대 링크와 메타 뮤즈 초대 코드는 <a href="https://davidkangkr.github.io/myarticles20260512/20261211-personal-ai-agent-guide.html">지난 글</a>에 그대로 있습니다.</p>
+</div></section>
+
+<section class="band" id="s7"><div class="in">
+<p class="term"><span class="sn">7</span><span class="e">🔍</span><b>확인 기록</b></p>
+<h2>확인한 것과 확인하지 못한 것</h2>
+<div class="two-read">
+<div class="near"><span class="e">✅</span><b>확인한 것</b><ul><li>Pachat 소개 페이지, 첫 페이지, 에이전트 연결 안내문을 2026년 12월 29일에 읽었습니다.</li><li>위 Pachat 설명은 모두 그 페이지들에 적힌 내용입니다.</li><li>앱 이용자 그래프의 숫자는 첨부된 AI타임스 그림과 같습니다.</li></ul></div>
+<div><span class="e">❔</span><b>확인하지 못한 것</b><ul><li>Pachat을 직접 써 보지는 않았습니다.</li><li>Claude 듀엣과 피클이 연결되는지는 미확인입니다.</li><li>아홉 가지 그룹 템플릿의 내용은 미확인입니다.</li><li>개인정보 처리방침과 약관 본문, 초대 혜택은 미확인입니다.</li><li>Pachat 페이지의 후기와 사례 수치는 미확인입니다.</li></ul></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<h2>📎 원본</h2>
+<div class="src"><ul>
+<li><a href="https://pachat.ai/about">https://pachat.ai/about</a><small>Pachat 소개 페이지 (회사, 시작 배경)</small></li>
+<li><a href="https://pachat.ai/">https://pachat.ai/</a><small>Pachat 첫 페이지 (기능, 개인 정보, 비용, 기기, 언어)</small></li>
+<li><a href="https://pachat.ai/install.md">https://pachat.ai/install.md</a><small>에이전트 연결 안내문 (결제·예약은 주인의 메시지 필요)</small></li>
+<li><a href="https://davidkangkr.github.io/myarticles20260512/20261211-personal-ai-agent-guide.html">https://davidkangkr.github.io/myarticles20260512/20261211-personal-ai-agent-guide.html</a><small>지난 글: 묻는 AI에서 맡기는 AI로 (2026-12-11)</small></li>
+<li>와이즈앱·리테일 표본 추정 · AI타임스 2026-12-28<small>국내 AI 비서 앱 주간 이용자 그림의 출처 표기</small></li>
+</ul></div>
+<p class="small" style="margin-top:22px">이 글의 인물과 장면은 이해를 돕기 위한 가상의 예시입니다. 이 글은 의학적 조언이 아니며, 약의 복용과 용량, 치료 변경은 반드시 주치의와 상의하세요. 해외 약 구매는 국내 법과 통관 규정을 먼저 확인하세요. AI는 틀릴 수 있으니 숫자와 출처는 원문으로 확인해 주세요.</p>
+<p class="small">히포크라테스의 친구들 · 글 꿈많은사람2 · 2026년 12월</p>
+</div></footer>
+
+<script>
+{
+  const out = document.getElementById('copied');
+  const labels = {invlink:'초대 링크를', invcode:'초대 코드를', invmsg:'안내문을'};
+  function textOf(id){
+    const el = document.getElementById(id);
+    return id === 'invmsg' ? el.innerText.replace(/\s*\n\s*/g,'\n').trim() : el.textContent.trim();
+  }
+  function selectEl(el){
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(textOf(id));
+        out.textContent = labels[id] + ' 복사했어요.';
+      } catch (e) {
+        selectEl(document.getElementById(id));
+        out.textContent = '선택해 두었어요. 길게 눌러 복사해 주세요.';
+      }
+    });
+  });
+}
+</script>
+</body>
+</html>
